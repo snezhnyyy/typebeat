@@ -41,7 +41,7 @@ namespace typebeat.Game.Rulesets.TypeBeat.Beatmaps
                 or >= '\u0400' and <= '\u052f' or >= '\ua640' and <= '\ua69f';
 
         internal static bool SupportsDeclaredLanguage(BeatmapLanguage language, IReadOnlyList<Mod>? mods)
-            => !Enabled(mods) || language is not (BeatmapLanguage.Chinese or BeatmapLanguage.Korean);
+            => !Enabled(mods) || language is not (BeatmapLanguage.Chinese or BeatmapLanguage.Korean) || mods?.Any(m => m is TypeBeatModCyrillic) == true;
 
         // Direct native-layout letters do not pay a compose surcharge, including the national
         // AltGr letters on Polish/Romanian layouts. Dead-key accents still cost their extra key.

@@ -37,7 +37,8 @@ namespace typebeat.Game.Rulesets.TypeBeat.Scoring
             {
                 Total = PerformancePoints.ForPlay(stars, counts, score.Accuracy, score.MaxCombo, score.Mods,
                     attributes is TypeBeatDifficultyAttributes durationAttributes ? durationAttributes.PlayedDurationSeconds : double.PositiveInfinity,
-                    attributes.MaxCombo > 0 && score.BeatmapInfo?.Metadata.Language == BeatmapLanguage.Japanese && score.Mods.OfType<TypeBeatModPolyglot>().Any()
+                    attributes.MaxCombo > 0 && score.BeatmapInfo?.Metadata.Language == BeatmapLanguage.Japanese
+                        && score.Mods.Any(m => m is TypeBeatModPolyglot and not TypeBeatModCyrillic)
                         ? attributes.MaxCombo : null),
             };
         }

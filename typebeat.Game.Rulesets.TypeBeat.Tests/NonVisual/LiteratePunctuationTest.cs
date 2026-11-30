@@ -692,7 +692,7 @@ namespace typebeat.Game.Rulesets.TypeBeat.Tests.NonVisual
             var mods = new TypeBeatRuleset().AllMods.OfType<Mod>().ToList();
 
             var literate = mods.Single(m => m is TypeBeatModLiterate);
-            var polyglot = mods.Single(m => m is TypeBeatModPolyglot);
+            var polyglot = mods.Single(m => m.GetType() == typeof(TypeBeatModPolyglot));
             var shorthand = mods.Single(m => m is TypeBeatModShorthand);
             CollectionAssert.AreEqual(new[] { literate }, ModUtils.BeatmapShapingMods(new[] { literate }));
             CollectionAssert.AreEqual(new[] { polyglot }, ModUtils.BeatmapShapingMods(new[] { polyglot }));

@@ -110,6 +110,7 @@ namespace typebeat.Game.Rulesets.TypeBeat
                 new TypeBeatModGatekeeper(),
                 new TypeBeatModDyslexia(),
                 new TypeBeatModPolyglot(),
+                new TypeBeatModCyrillic(),
             },
             ModType.Automation => new Mod[]
             {

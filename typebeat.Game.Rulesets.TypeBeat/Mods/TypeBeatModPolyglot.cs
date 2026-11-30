@@ -77,7 +77,7 @@ namespace typebeat.Game.Rulesets.TypeBeat.Mods
             => beatmap?.Metadata.Language is BeatmapLanguage.Chinese or BeatmapLanguage.Korean;
 
         /// <summary>See <see cref="TypeBeatModShorthand.IncompatibleMods"/> and <see cref="TypeBeatModSpaceless.IncompatibleMods"/>.</summary>
-        public override Type[] IncompatibleMods => new[] { typeof(TypeBeatModShorthand), typeof(TypeBeatModSpaceless) };
+        public override Type[] IncompatibleMods => new[] { typeof(TypeBeatModShorthand), typeof(TypeBeatModSpaceless), typeof(TypeBeatModCyrillic) };
 
         public override bool ValidForMultiplayer => false;
 
@@ -118,12 +118,15 @@ namespace typebeat.Game.Rulesets.TypeBeat.Mods
         }
 
         /// <summary>
-        /// The language a map's originals romanise under: its own <c>Language:</c> when it names one,
-        /// else the one read off the originals themselves. Both engine factories and
-        /// <see cref="ApplyToBeatmap"/> ask this one question, so the cells and the nested scoring
-        /// objects carry the same syllable cuts.
+        /// The language stamped on the playable beatmap, or the originals' language before conversion.
+        /// Both engine factories read this so their cells and the nested scoring objects use the same cuts.
         /// </summary>
         public static string? LanguageFor(IBeatmap beatmap)
+            => beatmap.HitObjects.OfType<TypeBeatHitObject>().FirstOrDefault(h => h.Polyglot)?.PolyglotLanguage ?? languageFromOriginals(beatmap);
+
+        protected virtual string? GetLanguage(IBeatmap beatmap) => languageFromOriginals(beatmap);
+
+        private static string? languageFromOriginals(IBeatmap beatmap)
         {
             var lines = beatmap.HitObjects.OfType<TypeBeatHitObject>().Select(h => h.Line).ToList();
             var originals = lines.Select(l => l.Original)
@@ -150,9 +153,9 @@ namespace typebeat.Game.Rulesets.TypeBeat.Mods
         public static bool LegacyJapaneseSpacesFor(Replay replay)
             => replay.Frames.OfType<TypeBeatReplayFrame>().FirstOrDefault(f => f.IsConfigExtended)?.JapaneseInputEra3 != true;
 
-        public void ApplyToBeatmap(IBeatmap beatmap)
+        public virtual void ApplyToBeatmap(IBeatmap beatmap)
         {
-            string? language = LanguageFor(beatmap);
+            string? language = GetLanguage(beatmap);
 
             foreach (var line in beatmap.HitObjects.OfType<TypeBeatHitObject>())
             {

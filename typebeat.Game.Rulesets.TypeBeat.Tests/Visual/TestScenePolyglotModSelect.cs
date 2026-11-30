@@ -72,9 +72,9 @@ namespace typebeat.Game.Rulesets.TypeBeat.Tests.Visual
             AddUntilStep("polyglot panel loaded", () => polyglotPanel != null);
         }
 
-        private ModPanel? polyglotPanel => overlay.ChildrenOfType<ModPanel>().SingleOrDefault(p => p.Mod is TypeBeatModPolyglot);
+        private ModPanel? polyglotPanel => overlay.ChildrenOfType<ModPanel>().SingleOrDefault(p => p.Mod.GetType() == typeof(TypeBeatModPolyglot));
 
-        private ModState polyglotState => overlay.AllAvailableMods.Single(s => s.Mod is TypeBeatModPolyglot);
+        private ModState polyglotState => overlay.AllAvailableMods.Single(s => s.Mod.GetType() == typeof(TypeBeatModPolyglot));
 
         [Test]
         public void TestRankingFollowsTheLanguageWhenChangingMaps()
